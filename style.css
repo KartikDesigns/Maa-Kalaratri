@@ -36,11 +36,100 @@ header#home {
   border-bottom: 2px solid var(--kalaratri-red);
 }
 
-/* ===== Navbar & Footer ===== */
-nav.navbar,
-footer {
+/* ===== Navbar ===== */
+nav.navbar {
   background: linear-gradient(to right, var(--kalaratri-bg), var(--kalaratri-bg-alt));
   box-shadow: 0 2px 6px rgba(208, 0, 0, 0.35);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Navbar Links (Text) */
+nav.navbar a {
+  color: var(--kalaratri-white) !important;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+nav.navbar a:hover {
+  color: var(--kalaratri-gold) !important;
+  text-shadow: 0 0 6px rgba(255, 204, 51, 0.6);
+}
+
+/* Active Link */
+nav.navbar a.active {
+  color: var(--kalaratri-gold) !important;
+  text-shadow: 0 0 8px rgba(255, 204, 51, 0.9);
+}
+nav.navbar a.active::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 2px;
+  background: var(--kalaratri-red);
+  margin: 4px auto 0;
+  border-radius: 2px;
+}
+
+/* Navbar Icons */
+nav.navbar i,
+nav.navbar .fa-solid,
+nav.navbar .fa {
+  color: var(--kalaratri-red) !important;
+  margin-right: 6px;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+nav.navbar i:hover,
+nav.navbar .fa-solid:hover,
+nav.navbar .fa:hover {
+  color: var(--kalaratri-red-dark) !important;
+  text-shadow: 0 0 8px rgba(208, 0, 0, 0.7);
+}
+
+/* ===== Navbar Toggler (Mobile Menu Button) ===== */
+.navbar-toggler {
+  border: none;
+  background-color: var(--kalaratri-red) !important;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.navbar-toggler:focus {
+  outline: none;
+  box-shadow: 0 0 8px var(--kalaratri-gold);
+}
+.navbar-toggler-icon {
+  filter: invert(100%); /* makes the bars white */
+}
+
+/* ===== Footer ===== */
+footer {
+  background: linear-gradient(to right, var(--kalaratri-bg), var(--kalaratri-bg-alt));
+  box-shadow: 0 -2px 6px rgba(208, 0, 0, 0.35);
+  text-align: center;
+  padding: 1rem;
+}
+footer p {
+  margin: 0.25rem 0;
+  color: var(--kalaratri-grey);
+}
+footer .highlight-kartik {
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(255, 204, 51, 0.7);
+}
+/* GitHub Icon in Footer */
+footer a i.fa-github {
+  color: var(--kalaratri-white) !important;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+footer a i.fa-github:hover {
+  color: var(--kalaratri-gold) !important;
+  text-shadow: 0 0 6px rgba(255, 204, 51, 0.7);
 }
 
 /* ===== Fiery Divider ===== */
@@ -117,17 +206,6 @@ img {
   box-shadow: 0 0 12px rgba(208, 0, 0, 0.5);
 }
 
-
-/* ===== Footer Text ===== */
-footer p {
-  margin: 0.25rem 0;
-  color: var(--kalaratri-grey);
-}
-footer .highlight-kartik {
-  font-weight: 700;
-  text-shadow: 0 0 6px rgba(255, 204, 51, 0.7);
-}
-
 /* ===== Scrollbar ===== */
 ::-webkit-scrollbar {
   width: 10px;
@@ -147,7 +225,7 @@ footer .highlight-kartik {
   box-shadow: 0 0 6px rgba(255, 51, 51, 0.6);
 }
 
-/* ===== Firefox ===== */
+/* ===== Firefox Scrollbar ===== */
 html {
   scrollbar-color: var(--kalaratri-red) var(--kalaratri-bg-alt);
   scrollbar-width: thin;
